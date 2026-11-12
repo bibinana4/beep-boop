@@ -27,7 +27,7 @@ public class OpacityOfBlack : MonoBehaviour
     {
         // Ensure the object is turned on so it is visible
         gameObject.SetActive(true);
-        value = value + alphaValue/400f;
+        value = value + alphaValue/200f;
         
 
         if (blackImage != null)
