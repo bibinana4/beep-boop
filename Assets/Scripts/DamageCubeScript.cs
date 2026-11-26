@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class TestEnemy : MonoBehaviour
 {
-    public int TestSanityDamage = 24;
+    public int TestSanityDamage = 1;
     public PlayerSanity playerSanity;
 
     private void OnTriggerEnter(Collider other)
