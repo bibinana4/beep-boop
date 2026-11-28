@@ -1083,6 +1083,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MissionMessage
   messageText: {fileID: 401244214}
   background: {fileID: 429158473}
+  player: {fileID: 1607291848}
   showSeconds: 4
 --- !u!4 &153118379
 Transform:
@@ -7783,6 +7784,7 @@ GameObject:
   - component: {fileID: 1032061607}
   - component: {fileID: 1032061609}
   - component: {fileID: 1032061608}
+  - component: {fileID: 1032061610}
   m_Layer: 0
   m_Name: Sue
   m_TagString: Untagged
@@ -7928,15 +7930,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   lines:
   - speaker: Vous
-    text: "Bonjour Sue. Je vous apporte vos m\xE9dicaments."
+    text: "Bonsoir, Sue. Voici vos m\xE9dicaments."
   - speaker: Sue
-    text: Merci... Je n'ai presque pas dormi cette nuit.
+    text: "Vous \xEAtes en retard. Je vous attends depuis des ann\xE9es."
   - speaker: Vous
-    text: Je sais. Respirez doucement, je reste avec vous un instant.
+    text: "Prenez vos pilules. \xC7a va vous aider \xE0 dormir."
   - speaker: Sue
-    text: "\xC7a fait du bien de parler \xE0 quelqu'un."
+    text: Je ne dors pas. Vous non plus. Je vous entends marcher la nuit.
+  - speaker: Sue
+    text: Restez avec moi. Ils partent quand je ferme les yeux.
   - speaker: Vous
-    text: Je repasserai vous voir. Reposez-vous.
+    text: Je ne bouge pas d'ici.
   onDialogueFinished:
     m_PersistentCalls:
       m_Calls:
@@ -7955,6 +7959,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1032061609}
         m_TargetAssemblyTypeName: ObjectiveTrigger, Assembly-CSharp
         m_MethodName: SetObjective
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1032061610}
+        m_TargetAssemblyTypeName: MissionMessageTrigger, Assembly-CSharp
+        m_MethodName: ShowMessage
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7993,6 +8009,21 @@ MonoBehaviour:
   objectiveDescription: 'Retourne voir le docteur.
 
 '
+--- !u!114 &1032061610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032061601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a146401b9190f48448d4ed75bbe24bee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MissionMessageTrigger
+  message: "Vous prenez soin de Sue jusqu'\xE0 la fin de son quart, en lui donnant
+    ses pilules. \n\nLes heures passent..."
+  seconds: 7
 --- !u!1 &1036135871
 GameObject:
   m_ObjectHideFlags: 0
@@ -11960,20 +11991,24 @@ MonoBehaviour:
   - speaker: Vous
     text: "Bonjour, docteur. La r\xE9ceptionniste m'a demand\xE9 de venir vous voir."
   - speaker: Docteur
-    text: "Ah, vous voil\xE0. On manque de personnel aujourd'hui"
+    text: "Ah, vous voil\xE0. Nous manquons de personnel cette nuit."
   - speaker: Docteur
-    text: J'aimerais que vous vous occupiez de Sue, dans la chambre 101.
+    text: "J'ai plusieurs patients en attente, mais l'un d'eux m'inqui\xE8te plus
+      que les autres."
   - speaker: Docteur
-    text: "Son \xE9tat m'inqui\xE8te depuis quelque temps."
-  - speaker: Docteur
-    text: "Allez chercher ses m\xE9dicaments dans la r\xE9serve et v\xE9rifiez comment
-      elle se porte."
+    text: "Sue, dans la chambre 101. Elle souffre d'anxi\xE9t\xE9 et ne dort presque
+      plus."
   - speaker: Vous
-    text: D'accord, je m'en occupe.
+    text: Que dois-je faire pour elle ?
   - speaker: Docteur
-    text: 'Et faites vite, d''autres patients vous attendent.
-
-'
+    text: "Allez chercher ses m\xE9dicaments au d\xE9barras, puis apportez-les \xE0
+      la patiente de la chambre 101."
+  - speaker: Docteur
+    text: "Et prenez soin d'elle. Restez avec elle jusqu'\xE0 ce qu'elle soit calme."
+  - speaker: Vous
+    text: Compris. Je m'occupe de Sue.
+  - speaker: Docteur
+    text: Merci. Revenez me voir ensuite.
   onDialogueFinished:
     m_PersistentCalls:
       m_Calls:
@@ -13050,6 +13085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissionMessageTrigger
   message: "Mission termin\xE9e !"
+  seconds: 4
 --- !u!1 &1666540826
 GameObject:
   m_ObjectHideFlags: 0

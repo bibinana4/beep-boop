@@ -41,7 +41,7 @@ public class SanityDrain : MonoBehaviour
     private void Update()
     {
         if (!draining) return;
-        if (DialogueManager.IsOpen) return;   // pause pendant les dialogues
+        if (DialogueManager.IsOpen || MissionMessage.IsShowing) return;   // pause pendant dialogues et écran noir
 
         float speed = IsSprinting() ? sprintDrainMultiplier : 1f;
         timer += Time.deltaTime * speed;

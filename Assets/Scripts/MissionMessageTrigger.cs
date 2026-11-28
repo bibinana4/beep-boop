@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class MissionMessageTrigger : MonoBehaviour
 {
-    [TextArea]
+    [TextArea(3, 8)]
     public string message = "Mission terminée !";
+    public float seconds = 4f;
 
     public void ShowMessage()
     {
@@ -12,6 +13,6 @@ public class MissionMessageTrigger : MonoBehaviour
             Debug.LogError("No MissionMessage in the scene!");
             return;
         }
-        MissionMessage.Instance.Show(message);
+        MissionMessage.Instance.Show(message, seconds);
     }
 }
