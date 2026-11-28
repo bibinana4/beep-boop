@@ -3,35 +3,26 @@ using UnityEngine;
 public class HealthPos : MonoBehaviour
 {
     public int ChangeX = 0;
-    
+
+    private RectTransform rect;
+
+    void Awake()
+    {
+        rect = GetComponent<RectTransform>();
+    }
 
     public void ChangePos(int Pos)
     {
-        float x = transform.position.x;
-        float y = transform.position.y;
+        if (rect == null) rect = GetComponent<RectTransform>();
 
+        Vector2 p = rect.anchoredPosition;
+        float newX = p.x + (Pos * 4);
 
-        if (x + (Pos * 4) < -200)
-        {
-            transform.position = new Vector3(-200, y, 0);
-            Debug.Log("it worked 1");
-        }
-        else if (x + (Pos * 4) > 200)
-        {
-            transform.position = new Vector3(200, y, 0);
-            Debug.Log("it worked 2");
-        }
-        else
-        {
-            ChangeX = (Pos * 4);
-            Debug.Log("ChangePositionBy" + ChangeX);
-            transform.position += new Vector3(ChangeX, 0, 0);
-            Debug.Log("it worked");
-        }
-        x = transform.position.x;
-        Debug.Log(("Absolute = " + Mathf.Abs(Pos) * 4));
-        Debug.Log("x position = " + x);
-    }    
+        if (newX < -200) newX = -200;
+        else if (newX > 200) newX = 200;
 
+        ChangeX = Pos * 4;
+        rect.anchoredPosition = new Vector2(newX, p.y);
+        Debug.Log("Bar x position = " + newX);
+    }
 }
-

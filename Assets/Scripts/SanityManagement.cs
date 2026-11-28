@@ -56,7 +56,15 @@ public class PlayerSanity : MonoBehaviour
     {
         isDead = true;
         Debug.Log("Game over: sanity depleted");
-        if (gameOverScreen != null) gameOverScreen.SetActive(true);
+        if (gameOverScreen == null)
+        {
+            Debug.LogError("Game Over Screen slot is EMPTY on SanityManager!");
+        }
+        else
+        {
+            gameOverScreen.SetActive(true);
+            gameOverScreen.transform.SetAsLastSibling(); // passe devant tout le reste
+        }
         Time.timeScale = 0f; // fige le jeu
     }
 }
