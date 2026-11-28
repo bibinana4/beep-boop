@@ -41,8 +41,8 @@ public class DialogueManager : MonoBehaviour
     void ShowLine(int i)
     {
         DialogueLine line = currentLines[i];
-        string prefix = string.IsNullOrEmpty(line.speaker) ? "" : line.speaker + ": ";
-        dialogueText.text = prefix + line.text;
+        string prefix = string.IsNullOrEmpty(line.speaker) ? "" : line.speaker.Trim() + ": ";
+        dialogueText.text = prefix + line.text.Trim();
         dialogueText.ForceMeshUpdate();
         totalCharacters = dialogueText.textInfo.characterCount;
         visibleCount = prefix.Length;
