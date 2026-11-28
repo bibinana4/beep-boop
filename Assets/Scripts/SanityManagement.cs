@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayerSanity : MonoBehaviour
 {
@@ -10,13 +9,14 @@ public class PlayerSanity : MonoBehaviour
 
     private bool isDead = false;
     public OpacityOfBlack blackOverlay;
+    public GameObject gameOverScreen;
+
     public void TakeDamage(int SanDmg)
     {
         if (isDead) return;
         blackOverlay.RevealAndSetOpacity(SanDmg);
         if (Sanity - SanDmg < 0)
         {
-            // only move the bar by what we actually lost
             changepos.ChangePos(-Sanity);
             Sanity = 0;
         }
@@ -40,7 +40,6 @@ public class PlayerSanity : MonoBehaviour
         blackOverlay.RevealAndSetOpacity(-(SanHeal));
         if (Sanity + SanHeal > 100)
         {
-            // only move the bar by what we actually gained
             changepos.ChangePos(100 - Sanity);
             Sanity = 100;
         }
@@ -56,9 +55,8 @@ public class PlayerSanity : MonoBehaviour
     private void Die()
     {
         isDead = true;
-        Debug.Log("You died!");
-
-        // Restarts the current scene
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        Debug.Log("Game over: sanity depleted");
+        if (gameOverScreen != null) gameOverScreen.SetActive(true);
+        Time.timeScale = 0f; // fige le jeu
     }
 }
