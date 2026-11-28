@@ -9,11 +9,15 @@ public class DialogueManager : MonoBehaviour
 
     public GameObject dialoguePanel;
     public TMP_Text dialogueText;
+    public float charactersPerSecond = 40f;
 
-    private string[] currentLines;
+    private DialogueLine[] currentLines;
     private int index;
     private Action onFinished;
     private int openedFrame;
+    private bool isTyping;
+    private float visibleCount;
+    private int totalCharacters;
 
     void Awake()
     {
@@ -22,7 +26,7 @@ public class DialogueManager : MonoBehaviour
         if (dialoguePanel != null) dialoguePanel.SetActive(false);
     }
 
-    public void StartDialogue(string[] lines, Action finishedCallback)
+    public void StartDialogue(DialogueLine[] lines, Action finishedCallback)
     {
         if (lines == null || lines.Length == 0) return;
         currentLines = lines;
@@ -31,22 +35,50 @@ public class DialogueManager : MonoBehaviour
         openedFrame = Time.frameCount;
         IsOpen = true;
         dialoguePanel.SetActive(true);
-        dialogueText.text = currentLines[0];
+        ShowLine(0);
+    }
+
+    void ShowLine(int i)
+    {
+        DialogueLine line = currentLines[i];
+        string prefix = string.IsNullOrEmpty(line.speaker) ? "" : line.speaker + ": ";
+        dialogueText.text = prefix + line.text;
+        dialogueText.ForceMeshUpdate();
+        totalCharacters = dialogueText.textInfo.characterCount;
+        visibleCount = prefix.Length;
+        dialogueText.maxVisibleCharacters = prefix.Length;
+        isTyping = true;
+    }
+
+    void FinishTyping()
+    {
+        isTyping = false;
+        dialogueText.maxVisibleCharacters = 99999;
     }
 
     void Update()
     {
-        // Ignore the same E press that opened the dialogue
-        if (IsOpen && Input.GetKeyDown(KeyCode.E) && Time.frameCount != openedFrame)
+        if (!IsOpen) return;
+
+        if (isTyping)
         {
-            index++;
-            if (index < currentLines.Length)
+            visibleCount += charactersPerSecond * Time.deltaTime;
+            dialogueText.maxVisibleCharacters = Mathf.FloorToInt(visibleCount);
+            if (visibleCount >= totalCharacters) FinishTyping();
+        }
+
+        // Ignore the same E press that opened the dialogue
+        if (Input.GetKeyDown(KeyCode.E) && Time.frameCount != openedFrame)
+        {
+            if (isTyping)
             {
-                dialogueText.text = currentLines[index];
+                FinishTyping();
             }
             else
             {
-                Close();
+                index++;
+                if (index < currentLines.Length) ShowLine(index);
+                else Close();
             }
         }
     }
@@ -54,6 +86,7 @@ public class DialogueManager : MonoBehaviour
     void Close()
     {
         IsOpen = false;
+        isTyping = false;
         dialoguePanel.SetActive(false);
         Action callback = onFinished;
         onFinished = null;

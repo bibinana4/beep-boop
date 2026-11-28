@@ -13,4 +13,14 @@ public class Interactable : MonoBehaviour
         Debug.Log("Interacted with " + gameObject.name);
         onInteract.Invoke();
     }
+
+    public void DisableInteraction()
+    {
+        canInteract = false;
+    }
+
+    public void EnableInteraction()
+    {
+        canInteract = true;
+    }
 }
