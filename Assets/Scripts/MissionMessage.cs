@@ -9,8 +9,9 @@ public class MissionMessage : MonoBehaviour
 
     public TMP_Text messageText;
     public GameObject background;
-    public FirstPersonController player;   // gèle le joueur pendant l'écran noir
+    public FirstPersonController player;
     public float showSeconds = 4f;
+    public float charactersPerSecond = 30f;
 
     void Awake()
     {
@@ -40,11 +41,25 @@ public class MissionMessage : MonoBehaviour
     IEnumerator ShowRoutine(string message, float seconds)
     {
         messageText.text = message;
+        messageText.maxVisibleCharacters = 0;
         SetVisible(true);
         IsShowing = true;
         if (player != null) player.playerCanMove = false;
 
-        yield return new WaitForSeconds(seconds);
+        messageText.ForceMeshUpdate();
+        int total = messageText.textInfo.characterCount;
+        float typingTime = total / charactersPerSecond;
+        float visible = 0f;
+
+        while (visible < total)
+        {
+            visible += charactersPerSecond * Time.deltaTime;
+            messageText.maxVisibleCharacters = Mathf.FloorToInt(visible);
+            yield return null;
+        }
+        messageText.maxVisibleCharacters = 99999;
+
+        yield return new WaitForSeconds(Mathf.Max(1.5f, seconds - typingTime));
 
         SetVisible(false);
         IsShowing = false;

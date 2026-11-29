@@ -9,10 +9,13 @@ public class SanityDrain : MonoBehaviour
     public float slowSecondsPerTick = 4f;
     public float fastSecondsPerTick = 2f;
     public float veryFastSecondsPerTick = 1f;
+    public float finalSecondsPerTick = 0.3f;
+    public float finalSeconds = 7f;
     public float sprintDrainMultiplier = 2f;
 
     private float secondsPerTick;
     private bool draining = false;
+    private bool ignorePauses = false;
     private float timer = 0f;
 
     public void StartSlowDrain()
@@ -34,6 +37,19 @@ public class SanityDrain : MonoBehaviour
         draining = true;
     }
 
+    public void StartFinalDrain()
+    {
+        secondsPerTick = finalSecondsPerTick;
+        ignorePauses = true;
+        draining = true;
+        Invoke("KillPlayer", finalSeconds);
+    }
+
+    private void KillPlayer()
+    {
+        playerSanity.TakeDamage(1000);
+    }
+
     public void StopDrain()
     {
         draining = false;
@@ -50,7 +66,7 @@ public class SanityDrain : MonoBehaviour
     private void Update()
     {
         if (!draining) return;
-        if (DialogueManager.IsOpen || MissionMessage.IsShowing) return;
+        if (!ignorePauses && (DialogueManager.IsOpen || MissionMessage.IsShowing)) return;
 
         float speed = IsSprinting() ? sprintDrainMultiplier : 1f;
         timer += Time.deltaTime * speed;

@@ -1085,6 +1085,7 @@ MonoBehaviour:
   background: {fileID: 429158473}
   player: {fileID: 1607291848}
   showSeconds: 4
+  charactersPerSecond: 15
 --- !u!4 &153118379
 Transform:
   m_ObjectHideFlags: 0
@@ -5268,8 +5269,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a146401b9190f48448d4ed75bbe24bee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissionMessageTrigger
-  message: La porte ne s'ouvre pas
-  seconds: 3
+  message: "Votre t\xE9l\xE9phone sonne.\n\nOn vous rappelle. Encore."
+  seconds: 5
 --- !u!114 &671843555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5312,14 +5313,50 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1181948551}
-        m_TargetAssemblyTypeName: PlayerSanity, Assembly-CSharp
-        m_MethodName: TakeDamage
-        m_Mode: 3
+      - m_Target: {fileID: 671843556}
+        m_TargetAssemblyTypeName: Interactable, Assembly-CSharp
+        m_MethodName: DisableInteraction
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 10
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1181948554}
+        m_TargetAssemblyTypeName: SlowWalk, Assembly-CSharp
+        m_MethodName: BeginSlowDown
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1181948552}
+        m_TargetAssemblyTypeName: SanityDrain, Assembly-CSharp
+        m_MethodName: StartFinalDrain
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1782557349}
+        m_TargetAssemblyTypeName: ObjectiveManager, Assembly-CSharp
+        m_MethodName: ClearObjective
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -6446,7 +6483,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "GAME OVER\n\nTa sant\xE9 mentale a pris le dessus"
+  m_text: "Votre quart ne finira jamais.\n\nVous \xEAtes trop fatigu\xE9e.\n\nVotre
+    sant\xE9 mentale a pris le dessus."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 73572b9f55441417384b27062ade0cc4, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 2d67046dae43e40bda409dd2738d041b, type: 2}
@@ -6473,8 +6511,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 48
-  m_fontSizeBase: 48
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -8463,9 +8501,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1032061601}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 1032061602}
+        m_TargetAssemblyTypeName: UnityEngine.CapsuleCollider, UnityEngine
+        m_MethodName: set_enabled
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8518,7 +8556,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MissionMessageTrigger
   message: "Vous prenez soin de Sue jusqu'\xE0 la fin de son quart, en lui donnant
     ses pilules. \n\nLes heures passent..."
-  seconds: 7
+  seconds: 13
 --- !u!1 &1036135871
 GameObject:
   m_ObjectHideFlags: 0
@@ -9710,6 +9748,7 @@ GameObject:
   - component: {fileID: 1181948551}
   - component: {fileID: 1181948552}
   - component: {fileID: 1181948553}
+  - component: {fileID: 1181948554}
   m_Layer: 0
   m_Name: SanityManager
   m_TagString: Untagged
@@ -9767,6 +9806,8 @@ MonoBehaviour:
   slowSecondsPerTick: 4
   fastSecondsPerTick: 2
   veryFastSecondsPerTick: 1
+  finalSecondsPerTick: 0.3
+  finalSeconds: 7
   sprintDrainMultiplier: 2
 --- !u!114 &1181948553
 MonoBehaviour:
@@ -9783,6 +9824,21 @@ MonoBehaviour:
   player: {fileID: 1607291848}
   boostAmount: 0.4
   maxSprintSpeed: 7
+--- !u!114 &1181948554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1181948549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3ae52bfe7d3640439dc6c3c070ca515, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlowWalk
+  player: {fileID: 1607291848}
+  targetWalkSpeed: 1.5
+  secondsToSlow: 6
 --- !u!1 &1197790751
 GameObject:
   m_ObjectHideFlags: 0
@@ -10560,9 +10616,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1830521395}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 1830521401}
+        m_TargetAssemblyTypeName: UnityEngine.CapsuleCollider, UnityEngine
+        m_MethodName: set_enabled
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -13925,7 +13981,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 2
@@ -15518,7 +15574,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1830521396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15601,6 +15657,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1830521400}
+        m_TargetAssemblyTypeName: Interactable, Assembly-CSharp
+        m_MethodName: DisableInteraction
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1830521398}
+        m_TargetAssemblyTypeName: ObjectiveTrigger, Assembly-CSharp
+        m_MethodName: SetObjective
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1830521400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15647,7 +15727,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
