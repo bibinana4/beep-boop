@@ -5157,6 +5157,7 @@ GameObject:
   - component: {fileID: 671843556}
   - component: {fileID: 671843555}
   - component: {fileID: 671843554}
+  - component: {fileID: 671843557}
   m_Layer: 0
   m_Name: FinalDoor
   m_TagString: Untagged
@@ -5301,9 +5302,9 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 671843554}
-        m_TargetAssemblyTypeName: MissionMessageTrigger, Assembly-CSharp
-        m_MethodName: ShowMessage
+      - m_Target: {fileID: 671843556}
+        m_TargetAssemblyTypeName: Interactable, Assembly-CSharp
+        m_MethodName: DisableInteraction
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5313,9 +5314,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 671843556}
-        m_TargetAssemblyTypeName: Interactable, Assembly-CSharp
-        m_MethodName: DisableInteraction
+      - m_Target: {fileID: 671843554}
+        m_TargetAssemblyTypeName: MissionMessageTrigger, Assembly-CSharp
+        m_MethodName: ShowMessage
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5361,6 +5362,34 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &671843557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671843549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b0f5dbac55e94c99a7059dad393b1cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
+  lines:
+  - speaker: "Vous\t"
+    text: "La porte est l\xE0. Il suffit de l'ouvrir."
+  - speaker: "Vous\t"
+    text: Mais mes jambes ne bougent plus.
+  - speaker: "Vous\t"
+    text: "Je n'ai pas dormi depuis... je ne sais m\xEAme plus."
+  - speaker: "Vous\t"
+    text: Un patient, puis un autre. Et encore un autre.
+  - speaker: "Vous\t"
+    text: "\xC7a ne finit jamais. Personne ne vient me remplacer."
+  - speaker: "Vous\t"
+    text: "Je suis tellement fatigu\xE9e..."
+  onDialogueFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &680433219
 PrefabInstance:
   m_ObjectHideFlags: 0
