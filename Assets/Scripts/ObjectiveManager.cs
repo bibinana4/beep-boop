@@ -11,15 +11,16 @@ public class ObjectiveManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        if (objectiveText != null) objectiveText.text = "";
     }
 
-    // Sets a new objective. The ID is a short name the game uses to check order.
     public void SetObjective(string id, string description)
     {
         currentObjectiveID = id;
-        if (objectiveText != null) objectiveText.text = "Objective: " + description;
-        Debug.Log("New objective [" + id + "]: " + description);
+        if (objectiveText != null)
+        {
+            objectiveText.text = "Objective: " + description;
+        }
+        Debug.Log("Objective set -> ID: [" + id + "]  Text: " + description);
     }
 
     public bool IsCurrent(string id)
