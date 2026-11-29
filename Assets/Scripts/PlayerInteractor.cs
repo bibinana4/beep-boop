@@ -9,6 +9,8 @@ public class PlayerInteractor : MonoBehaviour
     public KeyCode interactKey = KeyCode.E;
     public Camera playerCamera;
 
+    private string lastHitName = "";
+
     void Start()
     {
         if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>(true);
@@ -49,8 +51,18 @@ public class PlayerInteractor : MonoBehaviour
         foreach (RaycastHit hit in hits)
         {
             if (hit.collider.transform.IsChildOf(transform)) continue;
+
+            string hitName = hit.collider.gameObject.name;
+            if (hitName != lastHitName)
+            {
+                lastHitName = hitName;
+                Interactable found = hit.collider.GetComponentInParent<Interactable>();
+                Debug.Log("Ray hits: " + hitName + " | interactable: " + (found != null ? found.name + " canInteract=" + found.canInteract : "none"));
+            }
             return hit.collider.GetComponentInParent<Interactable>();
         }
+
+        lastHitName = "";
         return null;
     }
 

@@ -3,11 +3,13 @@ using UnityEngine;
 public class SanityDrain : MonoBehaviour
 {
     public PlayerSanity playerSanity;
-    public FirstPersonController player;     // glisse FirstPersonController ici
+    public FirstPersonController player;
+
     public int damageAmount = 1;
-    public float slowSecondsPerTick = 4f;    // après la réceptionniste
-    public float fastSecondsPerTick = 2f;    // après le docteur
-    public float sprintDrainMultiplier = 2f; // x2 quand le joueur sprinte
+    public float slowSecondsPerTick = 4f;
+    public float fastSecondsPerTick = 2f;
+    public float veryFastSecondsPerTick = 1f;
+    public float sprintDrainMultiplier = 2f;
 
     private float secondsPerTick;
     private bool draining = false;
@@ -26,6 +28,12 @@ public class SanityDrain : MonoBehaviour
         draining = true;
     }
 
+    public void StartVeryFastDrain()
+    {
+        secondsPerTick = veryFastSecondsPerTick;
+        draining = true;
+    }
+
     public void StopDrain()
     {
         draining = false;
@@ -34,14 +42,15 @@ public class SanityDrain : MonoBehaviour
     private bool IsSprinting()
     {
         if (player == null || !player.enableSprint) return false;
-        bool moving = Mathf.Abs(Input.GetAxisRaw("Horizontal")) > 0.1f || Mathf.Abs(Input.GetAxisRaw("Vertical")) > 0.1f;
+        bool moving = Mathf.Abs(Input.GetAxisRaw("Horizontal")) > 0.1f
+                   || Mathf.Abs(Input.GetAxisRaw("Vertical")) > 0.1f;
         return moving && Input.GetKey(player.sprintKey);
     }
 
     private void Update()
     {
         if (!draining) return;
-        if (DialogueManager.IsOpen || MissionMessage.IsShowing) return;   // pause pendant dialogues et écran noir
+        if (DialogueManager.IsOpen || MissionMessage.IsShowing) return;
 
         float speed = IsSprinting() ? sprintDrainMultiplier : 1f;
         timer += Time.deltaTime * speed;
