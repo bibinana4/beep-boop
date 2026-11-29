@@ -15080,8 +15080,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e625d0ddb07447898a8e89e96e02b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveTrigger
-  objectiveID: go_to_exit_2
-  objectiveDescription: "Retourne \xE0 la porte."
+  objectiveID: deliver_file
+  objectiveDescription: Apporte le dossier au docteur.
 --- !u!114 &1830521399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15095,34 +15095,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   lines:
+  - speaker: Sue
+    text: "Vous \xEAtes l\xE0. Enfin."
   - speaker: Vous
-    text: "Sue ? Vous m'avez appel\xE9e ?"
+    text: "Vous m'avez appel\xE9e, Sue. Qu'est-ce qui se passe ?"
   - speaker: Sue
-    text: Vous revenez toujours.
-  - speaker: Sue
-    text: Le docteur veut mon dossier. Ne le lui donnez pas.
-  - speaker: Sue
-    text: Je dois le lui apporter, Sue. C'est mon travail.
+    text: Ils sont revenus. Ils me regardent.
   - speaker: Vous
-    text: Alors lisez-le avant. Vous comprendrez.
+    text: Il n'y a personne, Sue. Essayez de dormir.
+  - speaker: Sue
+    text: Vous aussi, vous les voyez. Je le sais.
+  - speaker: Vous
+    text: ... Je dois apporter votre dossier au docteur.
   onDialogueFinished:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1830521400}
         m_TargetAssemblyTypeName: Interactable, Assembly-CSharp
         m_MethodName: DisableInteraction
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1830521398}
-        m_TargetAssemblyTypeName: ObjectiveTrigger, Assembly-CSharp
-        m_MethodName: SetObjective
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
