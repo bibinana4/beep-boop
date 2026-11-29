@@ -7984,6 +7984,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1032061601}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1032061608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10076,6 +10088,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1830521395}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1246553578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10115,8 +10139,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a146401b9190f48448d4ed75bbe24bee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissionMessageTrigger
-  message: "Votre t\xE9l\xE9phone sonne.\n\nC'est Sue. Elle vous appelle encore."
-  seconds: 5
+  message: "Votre t\xE9l\xE9phone sonne.\n\nLe docteur veut le dossier de Sue.\n\nVous
+    ne pouvez pas partir tout de suite."
+  seconds: 6
 --- !u!1 &1278224125
 GameObject:
   m_ObjectHideFlags: 0
@@ -10733,7 +10758,7 @@ Light:
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Intensity: 0.3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13023,6 +13048,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1181948552}
+        m_TargetAssemblyTypeName: SanityDrain, Assembly-CSharp
+        m_MethodName: StartFastDrain
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1635237617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14683,7 +14720,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1830521396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14711,7 +14748,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73a6c23c3c1a641f1a6e01d011fe0eba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveGate
-  requiredObjectiveID: deliver_medication
+  requiredObjectiveID: sue_again
 --- !u!114 &1830521398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14740,17 +14777,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   lines:
   - speaker: Vous
-    text: "Bonsoir, Sue. Voici vos m\xE9dicaments."
+    text: "Sue ? Vous m'avez appel\xE9e ?"
   - speaker: Sue
-    text: "Vous \xEAtes en retard. Je vous attends depuis des ann\xE9es."
+    text: Vous revenez toujours.
+  - speaker: Sue
+    text: Le docteur veut mon dossier. Ne le lui donnez pas.
+  - speaker: Sue
+    text: Je dois le lui apporter, Sue. C'est mon travail.
   - speaker: Vous
-    text: "Prenez vos pilules. \xC7a va vous aider \xE0 dormir."
-  - speaker: Sue
-    text: Je ne dors pas. Vous non plus. Je vous entends marcher la nuit.
-  - speaker: Sue
-    text: Restez avec moi. Ils partent quand je ferme les yeux.
-  - speaker: Vous
-    text: Je ne bouge pas d'ici.
+    text: Alors lisez-le avant. Vous comprendrez.
   onDialogueFinished:
     m_PersistentCalls:
       m_Calls:
@@ -14769,18 +14804,6 @@ MonoBehaviour:
       - m_Target: {fileID: 1830521398}
         m_TargetAssemblyTypeName: ObjectiveTrigger, Assembly-CSharp
         m_MethodName: SetObjective
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1830521396}
-        m_TargetAssemblyTypeName: MissionMessageTrigger, Assembly-CSharp
-        m_MethodName: ShowMessage
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
