@@ -5270,7 +5270,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissionMessageTrigger
   message: "Votre t\xE9l\xE9phone sonne.\n\nOn vous rappelle. Encore."
-  seconds: 5
+  seconds: 8
 --- !u!114 &671843555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10783,7 +10783,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissionMessageTrigger
   message: "Votre t\xE9l\xE9phone sonne.\n\nC'est Sue. Elle vous appelle."
-  seconds: 4
+  seconds: 8
 --- !u!114 &1235480020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10983,7 +10983,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MissionMessageTrigger
   message: "Votre t\xE9l\xE9phone sonne.\n\nLe docteur veut le dossier de Sue.\n\nVous
     ne pouvez pas partir tout de suite."
-  seconds: 6
+  seconds: 11
 --- !u!1 &1278224125
 GameObject:
   m_ObjectHideFlags: 0
