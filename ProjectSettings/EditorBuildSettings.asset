@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/scenes/MainMenu.unity
+    path: Assets/scenes/MainMenuQuartDeNuit.unity
     guid: a33d5555ab2be429a9dd99b01000cda5
   - enabled: 1
     path: Assets/scenes/Main.unity
