@@ -23,7 +23,7 @@ RenderSettings:
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-  m_AmbientIntensity: 0
+  m_AmbientIntensity: 0.2
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
@@ -3312,17 +3312,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: eeb14efd55fd7d64dbd1131b610b3311, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1363240569}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eeb14efd55fd7d64dbd1131b610b3311, type: 3}
---- !u!4 &379536629 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eeb14efd55fd7d64dbd1131b610b3311, type: 3}
-  m_PrefabInstance: {fileID: 379536628}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &386539473
 GameObject:
   m_ObjectHideFlags: 0
@@ -4056,7 +4048,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 885066016}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!108 &425733797
 Light:
@@ -8382,9 +8374,6 @@ PrefabInstance:
       addedObject: {fileID: 867321772}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 82bf463e92c23412f849522205f98e56, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 885066016}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 82bf463e92c23412f849522205f98e56, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 145738360}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 82bf463e92c23412f849522205f98e56, type: 3}
       insertIndex: -1
@@ -10127,7 +10116,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '\n\n'
+  m_text: \n\n
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 73572b9f55441417384b27062ade0cc4, type: 2}
   m_sharedMaterial: {fileID: 5017223949242143920, guid: 73572b9f55441417384b27062ade0cc4, type: 2}
@@ -12946,8 +12935,7 @@ Transform:
   m_LocalPosition: {x: 4.24, y: 4.43, z: -16.39}
   m_LocalScale: {x: 1, y: 0.2, z: 3}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 511831035}
+  m_Children: []
   m_Father: {fileID: 449972242}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1187866682
@@ -21931,3 +21919,5 @@ SceneRoots:
   - {fileID: 1165653607}
   - {fileID: 1455692691}
   - {fileID: 1696611320}
+  - {fileID: 379536628}
+  - {fileID: 425733796}
