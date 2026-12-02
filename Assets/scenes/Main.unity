@@ -2743,6 +2743,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScreenFader
   fadeGroup: {fileID: 347749087}
   fadeSeconds: 1
+  fadeInOnStart: 1
+  startDelay: 0.4
+  startFadeSeconds: 2.5
 --- !u!225 &347749087
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -5158,7 +5161,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 29.99939, y: 0}
+  m_AnchoredPosition: {x: 29.999329, y: 0}
   m_SizeDelta: {x: 420, y: 509}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &609732680
@@ -15622,6 +15625,53 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d0c2d5d8576c24efc810d4dc44ac3b96, type: 3}
   m_PrefabInstance: {fileID: 1535206065}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1696611318
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1696611320}
+  - component: {fileID: 1696611319}
+  m_Layer: 0
+  m_Name: TutorialManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1696611319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696611318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42e8dc3adf35c4c4f9d0387b1f07a7b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControlsTutorial
+  controlsImage: {fileID: 0}
+  player: {fileID: 1607291848}
+  showSeconds: 8
+--- !u!4 &1696611320
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696611318}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.73326, y: 2.8468, z: 39.0809}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1705751759
 GameObject:
   m_ObjectHideFlags: 0
@@ -18894,3 +18944,4 @@ SceneRoots:
   - {fileID: 404832034}
   - {fileID: 1165653607}
   - {fileID: 1455692691}
+  - {fileID: 1696611320}
