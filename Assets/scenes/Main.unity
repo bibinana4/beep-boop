@@ -28181,7 +28181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControlsTutorial
   controlsImage: {fileID: 1840223807}
-  showSeconds: 4.5
+  showSeconds: 3
   fadeOutSeconds: 1
 --- !u!4 &1696611320
 Transform:
